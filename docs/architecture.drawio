@@ -1,0 +1,74 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="arch" name="Architecture">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="legend" value="Green = built in prototype&#xa;Orange dashed = future / to discuss" style="text;html=0;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="260" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="user" value="User&#xa;(HIV programme team)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="190" width="40" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="client" value="Client&#xa;Naomi web app" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#e65100;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="170" y="200" width="140" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="backend" value="Backend&#xa;FastAPI&#xa;/explain/foundry, /explain/claude" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d4edda;strokeColor=#2e7d32;" vertex="1" parent="1">
+          <mxGeometry x="370" y="190" width="170" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="agent" value="Agent&#xa;Pydantic AI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d4edda;strokeColor=#2e7d32;" vertex="1" parent="1">
+          <mxGeometry x="600" y="200" width="140" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="gpt" value="Foundry: GPT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d4edda;strokeColor=#2e7d32;" vertex="1" parent="1">
+          <mxGeometry x="840" y="110" width="140" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="fclaude" value="Foundry: Claude" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d4edda;strokeColor=#2e7d32;" vertex="1" parent="1">
+          <mxGeometry x="840" y="205" width="140" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="claude" value="Claude API (direct)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d4edda;strokeColor=#2e7d32;" vertex="1" parent="1">
+          <mxGeometry x="840" y="300" width="140" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="data" value="Naomi source data&#xa;(ART, ANC, Spectrum)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#fff3e0;strokeColor=#e65100;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="170" y="400" width="140" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="checks" value="Deterministic checks&#xa;find issues, rank, locate rows" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#e65100;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="370" y="410" width="170" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="tools" value="Tools (maybe via MCP)&#xa;query rows, plot chart" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#e65100;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="410" width="140" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="kb" value="Knowledge base&#xa;(Naomi message docs)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#fff3e0;strokeColor=#e65100;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="840" y="400" width="140" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="evals" value="Agent evaluations&#xa;(saved cases, CI)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#e65100;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="70" width="140" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" style="endArrow=classic;html=1;" edge="1" parent="1" source="user" target="client"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="request" style="endArrow=classic;html=1;" edge="1" parent="1" source="client" target="backend"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="endArrow=classic;html=1;" edge="1" parent="1" source="backend" target="agent"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="endArrow=classic;html=1;" edge="1" parent="1" source="agent" target="gpt"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="endArrow=classic;html=1;" edge="1" parent="1" source="agent" target="fclaude"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" style="endArrow=classic;html=1;" edge="1" parent="1" source="agent" target="claude"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" style="endArrow=classic;html=1;dashed=1;" edge="1" parent="1" source="data" target="checks"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" value="findings" style="endArrow=classic;html=1;dashed=1;" edge="1" parent="1" source="checks" target="backend"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" style="endArrow=classic;startArrow=classic;html=1;dashed=1;" edge="1" parent="1" source="agent" target="tools"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" style="endArrow=classic;html=1;dashed=1;" edge="1" parent="1" source="tools" target="kb"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" style="endArrow=classic;html=1;dashed=1;" edge="1" parent="1" source="tools" target="checks"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e12" style="endArrow=classic;html=1;dashed=1;" edge="1" parent="1" source="evals" target="agent"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e13" value="JSON for UI" style="endArrow=classic;html=1;dashed=1;exitX=0.5;exitY=0;entryX=0.5;entryY=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="backend" target="client"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="455" y="150"/><mxPoint x="240" y="150"/></Array></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
